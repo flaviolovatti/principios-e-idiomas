@@ -69,4 +69,4 @@ O código de cada exemplo fica em `src/main/java/principios/<pacote>`.
 
 ## Origem
 
-Os dez exemplos vieram do [design-pattern-learning](https://github.com/flaviolovatti/design-pattern-learning), na reorganização por tema (antes 33, 34, 35, 36, 37, 39, 40, 47, 52 e 55).
+Os dez exemplos vieram do design-pattern-learning, na reorganização por tema (antes 33, 34, 35, 36, 37, 39, 40, 47, 52 e 55).
