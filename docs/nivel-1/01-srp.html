@@ -411,11 +411,11 @@ O exagero: uma classe por método
     <table class="t">
       <thead><tr><th>Pattern</th><th>Relação com SRP</th></tr></thead>
       <tbody>
-        <tr><td><a href="https://flaviolovatti.github.io/design-pattern-learning/structural/14-facade.html">Facade (design-pattern-learning, 14)</a></td><td>O <code>OrderCompletion</code> é uma fachada: dá um ponto de entrada único sem juntar as responsabilidades numa classe só.</td></tr>
-        <tr><td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/30-service-layer.html">Service Layer (design-pattern-learning, 30)</a></td><td>A camada de serviço orquestra; as regras ficam com os donos. Um serviço que calcula tudo é o <code>OrderProcessor</code> de novo.</td></tr>
-        <tr><td><a href="https://flaviolovatti.github.io/design-pattern-learning/behavioral/01-strategy.html">Strategy (design-pattern-learning, 01)</a></td><td><code>TaxRule</code> é uma estratégia do fiscal: trocar a regra não toca em quem a usa.</td></tr>
-        <tr><td><a href="https://flaviolovatti.github.io/design-pattern-learning/behavioral/22-visitor.html">Visitor (design-pattern-learning, 22)</a></td><td>Tira operações de equipes diferentes (imposto, caixa, e-mail) de dentro da estrutura dos itens, cada uma num visitante.</td></tr>
-        <tr><td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/31-dto.html">DTO (design-pattern-learning, 31)</a></td><td>Dados sem comportamento, como o record do moderno: quem calcula fica fora.</td></tr>
+        <tr><td><a href="https://flaviolovatti.github.io/padroes-gof/nivel-2/10-facade.html">Facade (padroes-gof, 10)</a></td><td>O <code>OrderCompletion</code> é uma fachada: dá um ponto de entrada único sem juntar as responsabilidades numa classe só.</td></tr>
+        <tr><td><a href="https://flaviolovatti.github.io/arquitetura-de-aplicacao/nivel-1/01-service-layer.html">Service Layer (arquitetura-de-aplicacao, 01)</a></td><td>A camada de serviço orquestra; as regras ficam com os donos. Um serviço que calcula tudo é o <code>OrderProcessor</code> de novo.</td></tr>
+        <tr><td><a href="https://flaviolovatti.github.io/padroes-gof/nivel-3/13-strategy.html">Strategy (padroes-gof, 13)</a></td><td><code>TaxRule</code> é uma estratégia do fiscal: trocar a regra não toca em quem a usa.</td></tr>
+        <tr><td><a href="https://flaviolovatti.github.io/padroes-gof/nivel-4/22-visitor.html">Visitor (padroes-gof, 22)</a></td><td>Tira operações de equipes diferentes (imposto, caixa, e-mail) de dentro da estrutura dos itens, cada uma num visitante.</td></tr>
+        <tr><td><a href="https://flaviolovatti.github.io/arquitetura-de-aplicacao/nivel-1/02-dto.html">DTO (arquitetura-de-aplicacao, 02)</a></td><td>Dados sem comportamento, como o record do moderno: quem calcula fica fora.</td></tr>
         <tr><td><a href="02-ocp.html">OCP (02, próximo)</a></td><td>Com uma classe por ator, a regra nova do fiscal entra como extensão (<code>TaxCalculatorV2</code>, um <code>TaxRule</code> novo) sem editar o que as outras equipes usam.</td></tr>
         <tr><td><a href="04-isp.html">ISP (04)</a></td><td>O mesmo raciocínio aplicado a interfaces: cada cliente depende só do pedaço que usa.</td></tr>
       </tbody>

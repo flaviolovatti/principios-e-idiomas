@@ -388,8 +388,8 @@ erro novo cairia no default, em produção.</pre>
     </div>
   </div>
   <p>O erro de compilação da saída é real: a demo compila em memória, com <code>javax.tools</code>, um <code>CouponExpired</code> novo com o <code>switch</code> ainda sem o caso.
-    O caderno já tinha Results com outros nomes: <a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/24-repository.html">Repository (design-pattern-learning, 24)</a>,
-    <a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/29-unit-of-work.html">Unit of Work (design-pattern-learning, 29)</a>, o <a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/30-service-layer.html">Service Layer (design-pattern-learning, 30)</a>
+    O caderno já tinha Results com outros nomes: <a href="https://flaviolovatti.github.io/modelagem-de-dominio/nivel-2/04-repository.html">Repository (modelagem-de-dominio, 04)</a>,
+    <a href="https://flaviolovatti.github.io/arquitetura-de-aplicacao/nivel-2/05-unit-of-work.html">Unit of Work (arquitetura-de-aplicacao, 05)</a>, o <a href="https://flaviolovatti.github.io/arquitetura-de-aplicacao/nivel-1/01-service-layer.html">Service Layer (arquitetura-de-aplicacao, 01)</a>
     e <a href="../nivel-1/05-dip.html"><code>Quoted | Unavailable</code> (05)</a>.</p>
   <div class="table-wrap">
     <table class="t">
@@ -424,11 +424,11 @@ erro novo cairia no default, em produção.</pre>
       <thead><tr><th>Pattern</th><th>Relação com Result</th></tr></thead>
       <tbody>
         <tr><td><a href="06-null-object.html">Null Object (06)</a></td><td>Os dois evitam o caso especial que explode longe de onde nasceu. O Null Object esconde a ausência atrás de um comportamento neutro; o Result a torna explícita, com o motivo.</td></tr>
-        <tr><td><a href="https://flaviolovatti.github.io/design-pattern-learning/idioms/38-value-object.html">Value Object (design-pattern-learning, 38)</a></td><td>O construtor do Value Object recusa o valor inválido. Um <code>Cep.parse(texto)</code> que devolve <code>Result&lt;Cep&gt;</code> junta os dois: validação sem exceção e um tipo que só existe válido.</td></tr>
-        <tr><td><a href="https://flaviolovatti.github.io/design-pattern-learning/behavioral/18-chain-of-responsibility.html">Chain of Responsibility (design-pattern-learning, 18)</a></td><td>A cadeia de <code>flatMap</code> é uma corrente em que cada elo pode interromper. A diferença: o Result carrega o motivo da parada até o fim.</td></tr>
-        <tr><td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/30-service-layer.html">Service Layer (design-pattern-learning, 30)</a></td><td>A fronteira da aplicação é o lugar natural do Result: o serviço devolve <code>Outcome</code>, e cada canal (HTTP, job, CLI) o traduz do seu jeito.</td></tr>
-        <tr><td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/26-ports-and-adapters.html">Ports &amp; Adapters (design-pattern-learning, 26)</a></td><td>O adaptador é a borda onde a exceção do SDK vira Result (<code>CardPayments</code>). O núcleo só vê valores.</td></tr>
-        <tr><td><a href="https://flaviolovatti.github.io/design-pattern-learning/behavioral/17-template-method.html">Template Method (design-pattern-learning, 17)</a></td><td>validar → reservar → cobrar é um esqueleto fixo; cada passo é um gancho que pode encerrar o fluxo devolvendo uma falha.</td></tr>
+        <tr><td><a href="https://flaviolovatti.github.io/modelagem-de-dominio/nivel-1/01-value-object.html">Value Object (modelagem-de-dominio, 01)</a></td><td>O construtor do Value Object recusa o valor inválido. Um <code>Cep.parse(texto)</code> que devolve <code>Result&lt;Cep&gt;</code> junta os dois: validação sem exceção e um tipo que só existe válido.</td></tr>
+        <tr><td><a href="https://flaviolovatti.github.io/padroes-gof/nivel-3/17-chain-of-responsibility.html">Chain of Responsibility (padroes-gof, 17)</a></td><td>A cadeia de <code>flatMap</code> é uma corrente em que cada elo pode interromper. A diferença: o Result carrega o motivo da parada até o fim.</td></tr>
+        <tr><td><a href="https://flaviolovatti.github.io/arquitetura-de-aplicacao/nivel-1/01-service-layer.html">Service Layer (arquitetura-de-aplicacao, 01)</a></td><td>A fronteira da aplicação é o lugar natural do Result: o serviço devolve <code>Outcome</code>, e cada canal (HTTP, job, CLI) o traduz do seu jeito.</td></tr>
+        <tr><td><a href="https://flaviolovatti.github.io/arquitetura-de-aplicacao/nivel-3/07-ports-and-adapters.html">Ports &amp; Adapters (arquitetura-de-aplicacao, 07)</a></td><td>O adaptador é a borda onde a exceção do SDK vira Result (<code>CardPayments</code>). O núcleo só vê valores.</td></tr>
+        <tr><td><a href="https://flaviolovatti.github.io/padroes-gof/nivel-3/16-template-method.html">Template Method (padroes-gof, 16)</a></td><td>validar → reservar → cobrar é um esqueleto fixo; cada passo é um gancho que pode encerrar o fluxo devolvendo uma falha.</td></tr>
         <tr><td><a href="../nivel-1/05-dip.html">DIP (05)</a></td><td>A porta do domínio declara o Result (<code>Quoted | Unavailable</code>), e a infraestrutura se adapta a ele, não o contrário.</td></tr>
         <tr><td><a href="10-algebraic-data-types.html">Tipos algébricos (10)</a></td><td>O <code>Result</code> selado é o tipo algébrico mais comum: dois casos, cada um com seus dados. O 55 mostra a mesma técnica fora do tratamento de erro.</td></tr>
       </tbody>
