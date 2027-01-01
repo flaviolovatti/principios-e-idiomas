@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caderno de Princípios e Idiomas</title>
+<meta name="description" content="Princípios e idiomas em Java puro, em dois níveis: os princípios SOLID e os idiomas do Java moderno. Cada exemplo tem demo executável, antes e depois e página com simulador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/caderno.css">
+<style>
+.idx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.idx-item { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.idx-item:hover { border-color: var(--accent); }
+.idx-item.is-done { border-color: var(--ok); }
+.idx-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 10px; text-decoration: none; color: var(--fg); flex: 1; }
+.idx-card span:last-child { color: var(--muted); font-size: 0.9rem; }
+.done { display: flex; align-items: center; gap: 8px; padding: 8px 16px 12px; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
+.done input { accent-color: var(--ok); width: 16px; height: 16px; margin: 0; }
+.is-done .done { color: var(--ok); }
+.level-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.level-count { font: 600 0.8rem var(--font-mono); color: var(--muted); }
+.level.is-done .level-count { color: var(--ok); }
+.goal { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
+.progress { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.progress .bar { height: 10px; }
+.progress .bar > i { background: var(--ok); transition: width .3s; }
+.steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.steps a { font: 500 0.75rem var(--font-mono); color: var(--muted); text-decoration: none; border-top: 3px solid var(--line); padding-top: 6px; }
+.steps a.is-done { color: var(--ok); border-top-color: var(--ok); }
+.ctx { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.ctx > div { border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+</style>
+<body>
+<main>
+<header style="display:flex;flex-direction:column;gap:14px">
+  <span class="eyebrow">principios-e-idiomas · 10 exemplos em 2 níveis</span>
+  <h1>Caderno de Princípios e Idiomas</h1>
+  <p class="lede">As regras curtas que decidem se um código aguenta a próxima mudança, e os idiomas pequenos que tiram um if de cada canto: um motivo para mudar por módulo, extensão sem edição, subtipos que cumprem o contrato, interfaces do tamanho do papel e dependências que apontam para a regra; depois, ausência como objeto, erro como valor, recurso que sempre fecha, parser por composição e tipos fechados. São dois níveis em ordem, e cada exemplo tem uma demo executável e uma página com simulador, diagramas, limites e perguntas de entrevista.</p>
+  <p>Este caderno faz parte da <a href="https://flaviolovatti.github.io/">Trilha dos cadernos</a>, que diz por onde começar e onde um continua o outro.</p>
+</header>
+
+<section aria-labelledby="prog-h">
+  <span class="eyebrow">Seu progresso</span>
+  <h2 id="prog-h">Estude na ordem dos níveis</h2>
+  <p class="hint">Cada nível usa o que o anterior construiu. Marque "estudado" em cada exemplo: a marcação fica só neste navegador.</p>
+  <div class="progress">
+    <div class="level-head"><b id="prog-text">0 de 10 exemplos estudados</b><button type="button" id="reset" class="hint">limpar</button></div>
+    <div class="bar" role="progressbar" aria-labelledby="prog-text" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i style="width:0%"></i></div>
+    <div class="steps"><a href="#lv1-h">1 · SOLID</a><a href="#lv2-h">2 · Idiomas</a></div>
+  </div>
+</section>
+
+<section aria-labelledby="ctx-h">
+  <span class="eyebrow">Antes e depois</span>
+  <h2 id="ctx-h">De onde este caderno parte e para onde ele leva</h2>
+  <div class="ctx">
+    <div><b>Antes de começar</b><ul class="plain"><li>Nenhum caderno antes: basta Java básico (classes, interfaces, records e lambdas). É um bom ponto de partida para a trilha inteira.</li></ul></div>
+    <div><b>Depois deste caderno</b><ul class="plain"><li><a href="https://flaviolovatti.github.io/padroes-gof/nivel-3/13-strategy.html">Strategy (padroes-gof, 13)</a> e <a href="https://flaviolovatti.github.io/padroes-gof/nivel-4/22-visitor.html">Visitor (padroes-gof, 22)</a>: os padrões do GoF, que aplicam estes princípios com nome.</li><li><a href="https://flaviolovatti.github.io/modelagem-de-dominio/nivel-1/01-value-object.html">Value Object (modelagem-de-dominio, 01)</a>: o idioma do valor que se valida sozinho, no centro do modelo de domínio.</li></ul></div>
+  </div>
+</section>
+
+<section class="level" data-level="1" aria-labelledby="lv1-h">
+  <div class="level-head">
+    <span class="eyebrow">Nível 1 · 5 exemplos</span>
+    <span class="level-count" aria-live="polite"></span>
+  </div>
+  <h2 id="lv1-h">Os princípios SOLID</h2>
+  <p>Cinco regras sobre onde uma mudança cai: quem pede, como entra o comportamento novo, o que um subtipo promete, o que cada cliente enxerga e para onde aponta a dependência.</p>
+  <div class="goal"><b>Ao terminar este nível, você sabe:</b><ul class="plain"><li>separar um módulo pelo ator que pede a mudança, e não pelo tamanho (SRP);</li><li>acrescentar comportamento como código novo, sem editar o motor (OCP);</li><li>desenhar subtipos que cumprem o contrato da base (LSP) e interfaces pelo papel de cada cliente (ISP);</li><li>inverter a dependência para a infraestrutura apontar para o domínio, e testar a regra sem relógio nem rede (DIP).</li></ul></div>
+  <div class="idx-grid">
+<div class="idx-item" data-n="01"><a class="idx-card" href="nivel-1/01-srp.html"><span class="eyebrow">01</span><strong>Single Responsibility (SRP)</strong><span>Três equipes no mesmo arquivo de fechamento: o ticket do fiscal muda um helper compartilhado e estraga a receita e 50 e-mails de cupom. Com uma classe por ator, o mesmo ticket toca só o <code>TaxCalculator</code>.</span></a><label class="done"><input type="checkbox" data-n="01"> estudado</label></div>
+<div class="idx-item" data-n="02"><a class="idx-card" href="nivel-1/02-ocp.html"><span class="eyebrow">02</span><strong>Open/Closed (OCP)</strong><span>Motor de descontos: o switch por tipo de campanha em que a Black Friday entra sem <code>break</code> e dá frete grátis indevido em 2 de 5 pedidos. Uma classe por campanha num motor que não muda, e sealed + switch com o erro do javac.</span></a><label class="done"><input type="checkbox" data-n="02"> estudado</label></div>
+<div class="idx-item" data-n="03"><a class="idx-card" href="nivel-1/03-lsp.html"><span class="eyebrow">03</span><strong>Liskov Substitution (LSP)</strong><span>Carrinho escrito contra <code>Product</code>: o e-book que lança no frete e a pré-venda que vende 63 consoles para um lote de 50. Teste de contrato contra cada subtipo e capacidades (<code>Shippable</code>, <code>Reservable</code>) sem instanceof.</span></a><label class="done"><input type="checkbox" data-n="03"> estudado</label></div>
+<div class="idx-item" data-n="04"><a class="idx-card" href="nivel-1/04-isp.html"><span class="eyebrow">04</span><strong>Interface Segregation (ISP)</strong><span>Integração com marketplaces por uma interface de 13 métodos cheia de stubs: o <code>processReturn</code> vazio marca 5 devoluções como estornadas sem estornar. Sete interfaces por papel, nenhum stub e fakes feitos de lambdas.</span></a><label class="done"><input type="checkbox" data-n="04"> estudado</label></div>
+<div class="idx-item" data-n="05"><a class="idx-card" href="nivel-1/05-dip.html"><span class="eyebrow">05</span><strong>Dependency Inversion (DIP)</strong><span>Regra de prazo e frete: o teste das 14 h que quebra às 14:01 e 1,7 a 3,9 s de rede por rodada. A regra recebe <code>Clock</code> e <code>ShippingQuotes</code>, declarados pelo domínio, e a troca fica na composition root.</span></a><label class="done"><input type="checkbox" data-n="05"> estudado</label></div>
+  </div>
+</section>
+
+<section class="level" data-level="2" aria-labelledby="lv2-h">
+  <div class="level-head">
+    <span class="eyebrow">Nível 2 · 5 exemplos</span>
+    <span class="level-count" aria-live="polite"></span>
+  </div>
+  <h2 id="lv2-h">Idiomas do Java moderno</h2>
+  <p>Padrões pequenos que o Java moderno deixa baratos: representar ausência, erro, recurso e um "um de poucos casos" de um jeito que o compilador confere.</p>
+  <div class="goal"><b>Ao terminar este nível, você sabe:</b><ul class="plain"><li>trocar null por um objeto de comportamento neutro onde existe um neutro (Null Object);</li><li>devolver erros esperados como valor e encadear só pelo lado bom (Result);</li><li>escrever abre, faz e fecha uma vez só (Execute Around) e montar um parser por composição (parser combinators);</li><li>modelar casos fechados com sealed, records e switch exaustivo, e deixar o compilador cobrar o caso esquecido.</li></ul></div>
+  <div class="idx-grid">
+<div class="idx-item" data-n="06"><a class="idx-card" href="nivel-2/06-null-object.html"><span class="eyebrow">06</span><strong>Null Object</strong><span>Checkout com ausências legítimas: 12 checagens de null em 4 classes e a recompra que esquece uma e derruba 51 de 150 pedidos. <code>Coupon.NONE</code> e <code>Metrics.NOOP</code>, o uso errado que dá frete grátis e o caso <code>None</code> selado.</span></a><label class="done"><input type="checkbox" data-n="06"> estudado</label></div>
+<div class="idx-item" data-n="07"><a class="idx-card" href="nivel-2/07-result.html"><span class="eyebrow">07</span><strong>Result (Either)</strong><span>Finalização de compra: o <code>catch (Exception)</code> que responde 500 a um cartão sem saldo e a validação que pede 4 envios para 3 erros. Um <code>Result&lt;T, E&gt;</code> com Validation e erros selados que o compilador obriga a tratar.</span></a><label class="done"><input type="checkbox" data-n="07"> estudado</label></div>
+<div class="idx-item" data-n="08"><a class="idx-card" href="nivel-2/08-execute-around.html"><span class="eyebrow">08</span><strong>Execute Around e Fluent Interface</strong><span>Pool de 10 conexões: cancelamentos que vazam conexões e travam o checkout e o <code>return</code> no meio da transação que perde estoque. <code>inTransaction</code> com ROLLBACK garantido e um relatório fluente e imutável no lugar dos setters.</span></a><label class="done"><input type="checkbox" data-n="08"> estudado</label></div>
+<div class="idx-item" data-n="09"><a class="idx-card" href="nivel-2/09-parser-combinators.html"><span class="eyebrow">09</span><strong>Parser combinators</strong><span>Monte o parser de uma linguagem pequena juntando funções, e compare com a descida recursiva do Interpreter: a gramática fica declarada, as mensagens de erro ficam mais pobres.</span></a><label class="done"><input type="checkbox" data-n="09"> estudado</label></div>
+<div class="idx-item" data-n="10"><a class="idx-card" href="nivel-2/10-algebraic-data-types.html"><span class="eyebrow">10</span><strong>Tipos algébricos (sealed, records e switch)</strong><span>Taxas por meio de pagamento: o meio novo em texto que cai no <code>return 0</code> e é cobrado em R$ 0,00. O Visitor torna o esquecimento um erro de build; interface selada com records e <code>switch</code> exaustivo faz o mesmo com menos código.</span></a><label class="done"><input type="checkbox" data-n="10"> estudado</label></div>
+  </div>
+</section>
+</main>
+<script>
+(() => {
+  const KEY = 'principios-e-idiomas:estudados';
+  const load = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { return new Set(); } };
+  const save = s => { try { localStorage.setItem(KEY, JSON.stringify([...s])); } catch (e) {} };
+  let done = load();
+  const total = 10;
+  function render() {
+    document.querySelectorAll('.idx-item').forEach(el => {
+      const on = done.has(el.dataset.n);
+      el.classList.toggle('is-done', on);
+      el.querySelector('input').checked = on;
+    });
+    document.querySelectorAll('.level').forEach(lv => {
+      const items = [...lv.querySelectorAll('.idx-item')];
+      const k = items.filter(el => done.has(el.dataset.n)).length;
+      const complete = k === items.length;
+      lv.classList.toggle('is-done', complete);
+      lv.querySelector('.level-count').textContent = complete ? 'nível concluído' : k + ' de ' + items.length;
+      const step = document.querySelector('.steps a[href="#lv' + lv.dataset.level + '-h"]');
+      if (step) step.classList.toggle('is-done', complete);
+    });
+    const n = [...done].filter(x => document.querySelector('.idx-item[data-n="' + x + '"]')).length;
+    document.getElementById('prog-text').textContent = n + ' de ' + total + ' exemplos estudados';
+    const bar = document.querySelector('.progress .bar');
+    bar.setAttribute('aria-valuenow', n);
+    bar.firstElementChild.style.width = (100 * n / total) + '%';
+  }
+  document.addEventListener('change', ev => {
+    const n = ev.target.dataset && ev.target.dataset.n;
+    if (!n) return;
+    ev.target.checked ? done.add(n) : done.delete(n);
+    save(done); render();
+  });
+  document.getElementById('reset').addEventListener('click', () => { done = new Set(); save(done); render(); });
+  render();
+})();
+</script>
+</body>
+</html>
